@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Prompts - Futuro Profissional</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .main-container {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .card-header {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            border: none;
+            border-radius: 20px 20px 0 0;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .card-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .form-control {
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .form-control:focus {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 107, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .btn-custom {
+            background: linear-gradient(45deg, #4ecdc4, #45b7d1);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 2rem;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            margin: 0.5rem;
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(45deg, #45b7d1, #4ecdc4);
+        }
+        
+        .btn-copy {
+            background: linear-gradient(45deg, #96c93d, #00b894);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 2rem;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            margin: 0.5rem;
+        }
+        
+        .btn-copy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(45deg, #00b894, #96c93d);
+        }
+        
+        .prompt-display {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-top: 1rem;
+            min-height: 150px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .floating-icon {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-icon:nth-child(odd) {
+            animation-delay: -3s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .star {
+            position: absolute;
+            font-size: 1.5rem;
+            color: #ffd700;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        @keyframes fall {
+            0% {
+                opacity: 1;
+                transform: translateY(-100vh) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg) scale(0);
+            }
+        }
+        
+        .alert {
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+        
+        .alert-success {
+            background: linear-gradient(45deg, #00b894, #55efc4);
+            color: white;
+        }
+        
+        .form-label {
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .step-indicator {
+            background: linear-gradient(45deg, #a29bfe, #6c5ce7);
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-icon" style="top: 10%; left: 5%; color: #ff6b6b;">
+        <i class="fas fa-graduation-cap"></i>
+    </div>
+    <div class="floating-icon" style="top: 20%; right: 10%; color: #4ecdc4;">
+        <i class="fas fa-camera"></i>
+    </div>
+    <div class="floating-icon" style="bottom: 20%; left: 8%; color: #feca57;">
+        <i class="fas fa-magic"></i>
+    </div>
+    <div class="floating-icon" style="bottom: 30%; right: 5%; color: #ff7675;">
+        <i class="fas fa-heart"></i>
+    </div>
+
+    <div class="container main-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h1 class="card-title">Gerador de Prompts</h1>
+                        <p class="card-subtitle">Transforme seus alunos em profissionais do futuro! ✨</p>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row align-items-center mb-4">
+                            <div class="col-auto">
+                                <div class="step-indicator">1</div>
+                            </div>
+                            <div class="col">
+                                <label for="profissao" class="form-label">
+                                    <i class="fas fa-briefcase me-2"></i>Digite a profissão desejada:
+                                </label>
+                                <input type="text" class="form-control" id="profissao" 
+                                       placeholder="Ex: médico, engenheiro, professor, artista..." 
+                                       maxlength="50">
+                                <small class="form-text text-muted">
+                                    <i class="fas fa-lightbulb me-1"></i>
+                                    Dica: Use profissões específicas para resultados mais precisos!
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center mb-4">
+                            <div class="col-auto">
+                                <div class="step-indicator">2</div>
+                            </div>
+                            <div class="col text-center">
+                                <button class="btn btn-custom" onclick="substituirProfissao()">
+                                    <i class="fas fa-wand-magic-sparkles me-2"></i>
+                                    Gerar Prompt Mágico
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center mb-4">
+                            <div class="col-auto">
+                                <div class="step-indicator">3</div>
+                            </div>
+                            <div class="col">
+                                <label class="form-label">
+                                    <i class="fas fa-scroll me-2"></i>Seu prompt personalizado:
+                                </label>
+                                <div class="prompt-display" id="promptDisplay">
+                                    <i class="fas fa-star me-2"></i>
+                                    Seu prompt aparecerá aqui após inserir uma profissão! 
+                                    <br><br>
+                                    <i class="fas fa-arrow-up me-2"></i>
+                                    Digite uma profissão acima e clique em "Gerar Prompt Mágico"
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <button class="btn btn-copy" onclick="copiarPrompt()" id="btnCopiar" disabled>
+                                <i class="fas fa-copy me-2"></i>
+                                Copiar Prompt Completo
+                            </button>
+                        </div>
+
+                        <div id="alertContainer" class="mt-3"></div>
+
+                        <div class="mt-4 p-3" style="background: rgba(116, 185, 255, 0.1); border-radius: 15px;">
+                            <h6 class="text-center mb-3">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Como usar:
+                            </h6>
+                            <div class="row text-center">
+                                <div class="col-md-4 mb-2">
+                                    <i class="fas fa-edit" style="color: #ff6b6b; font-size: 2rem;"></i>
+                                    <p class="small mt-2"><strong>Digite</strong> a profissão desejada</p>
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <i class="fas fa-magic" style="color: #4ecdc4; font-size: 2rem;"></i>
+                                    <p class="small mt-2"><strong>Gere</strong> o prompt personalizado</p>
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <i class="fas fa-clipboard" style="color: #00b894; font-size: 2rem;"></i>
+                                    <p class="small mt-2"><strong>Copie</strong> e use no seu gerador de IA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const promptBase = 'Transforme a foto anexa da criança em uma imagem hiper-realista de um adulto feliz, "xxxxxx", vestindo uniforme profissional e trajes relacionados, em um ambiente profissionalmente apropriado. A pessoa tem uma postura confiante e características faciais detalhadas que capturam a essência da criança na imagem anexa (como tom de pele, formato dos olhos e sorriso). Use luz natural. O estilo é de fotografia profissional, com foco nítido, alta resolução e emocionalmente inspirador.';
+        
+        let promptAtual = '';
+
+        function substituirProfissao() {
+            const profissaoInput = document.getElementById('profissao');
+            const profissao = profissaoInput.value.trim();
+            
+            if (!profissao) {
+                mostrarAlerta('Por favor, digite uma profissão antes de gerar o prompt!', 'warning');
+                profissaoInput.focus();
+                return;
+            }
+            
+            promptAtual = promptBase.replace('xxxxxx', profissao);
+            document.getElementById('promptDisplay').innerHTML = `
+                <i class="fas fa-check-circle me-2"></i>
+                ${promptAtual}
+            `;
+            
+            document.getElementById('btnCopiar').disabled = false;
+            mostrarAlerta(`Prompt gerado com sucesso para: ${profissao}!`, 'success');
+        }
+
+        function copiarPrompt() {
+            if (!promptAtual) {
+                mostrarAlerta('Nenhum prompt foi gerado ainda!', 'warning');
+                return;
+            }
+            
+            navigator.clipboard.writeText(promptAtual).then(() => {
+                mostrarAlerta('Prompt copiado para a área de transferência! ✨', 'success');
+                criarEstrelas();
+            }).catch(() => {
+                // Fallback para navegadores mais antigos
+                const textarea = document.createElement('textarea');
+                textarea.value = promptAtual;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                mostrarAlerta('Prompt copiado para a área de transferência! ✨', 'success');
+                criarEstrelas();
+            });
+        }
+
+        function mostrarAlerta(mensagem, tipo) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertClass = tipo === 'success' ? 'alert-success' : 'alert-warning';
+            const icon = tipo === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-triangle';
+            
+            alertContainer.innerHTML = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    <i class="${icon} me-2"></i>
+                    ${mensagem}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+        }
+
+        function criarEstrelas() {
+            const numEstrelas = 15;
+            
+            for (let i = 0; i < numEstrelas; i++) {
+                setTimeout(() => {
+                    const estrela = document.createElement('div');
+                    estrela.className = 'star';
+                    estrela.innerHTML = '⭐';
+                    
+                    estrela.style.left = Math.random() * 100 + '%';
+                    estrela.style.animation = `fall ${2 + Math.random() * 3}s linear forwards`;
+                    
+                    document.body.appendChild(estrela);
+                    
+                    setTimeout(() => {
+                        if (estrela.parentNode) {
+                            estrela.parentNode.removeChild(estrela);
+                        }
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+
+        // Permitir gerar prompt pressionando Enter
+        document.getElementById('profissao').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                substituirProfissao();
+            }
+        });
+
+        // Adicionar foco inicial no campo de profissão
+        window.addEventListener('load', function() {
+            document.getElementById('profissao').focus();
+        });
+    </script>
+</body>
+</html>
